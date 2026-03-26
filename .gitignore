@@ -1,0 +1,9 @@
+# Ignore everything by default
+*
+
+# Track only authdemo app and the deploy workflow
+!authdemo/
+!authdemo/**
+!.github/
+!.github/**
+!.gitignore

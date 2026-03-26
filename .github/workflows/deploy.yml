@@ -1,0 +1,35 @@
+# Deploys project files to xneelo shared hosting via SFTP.
+# Triggered on pushes to the "deploy-test" branch.
+
+name: Deploy to xneelo via SFTP
+
+on:
+  push:
+    branches:
+      - deploy-test
+
+jobs:
+  deploy:
+    name: SFTP Upload
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the repository so the workflow has access to project files
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Upload files to the remote server over SFTP using password auth
+      - name: Deploy via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.4
+        with:
+          server: ${{ secrets.XNEELO_HOST }}
+          username: ${{ secrets.XNEELO_USER }}
+          password: ${{ secrets.XNEELO_PASS }}
+          port: ${{ secrets.XNEELO_PORT }}
+          # Upload only the authdemo directory contents
+          local_path: "./authdemo/"
+          # Remote directory on the xneelo server
+          remote_path: ${{ secrets.XNEELO_PATH }}
+          # Accept the server's host key automatically on first connection
+          sftp_only: true
+          delete_remote_files: false
